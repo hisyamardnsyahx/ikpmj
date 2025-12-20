@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Footer() {
   return (
@@ -162,7 +163,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="copy-logo">
-            <img src="/img/all-img/ikpmj.png" alt="image" className="footer-logo-img" />
+            <Image src="/img/all-img/ikpmj.png" alt="image" className="footer-logo-img" width={150} height={150} />
           </div>
         </div>
       </div>

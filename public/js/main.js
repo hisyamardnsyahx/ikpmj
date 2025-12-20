@@ -1,16 +1,6 @@
 (function($){
 	"use strict";
 
-	// Header Sticky
-	$(window).on('scroll',function() {
-		if ($(this).scrollTop() > 35){  
-			$('.navbar-area').addClass("sticky");
-		}
-		else{
-			$('.navbar-area').removeClass("sticky");
-		}
-	});
-
 	 // Banner slides
 	 $('.slider-courser').owlCarousel({
 		nav: true,
@@ -97,7 +87,6 @@
 			},
 			1200: {
 				items: 2
-
 			}
 		}
 	});
@@ -130,7 +119,6 @@
 			},
 			1200: {
 				items: 3
-
 			}
 		}
 	});
@@ -164,7 +152,6 @@
 			},
 			1200: {
 				items: 1
-
 			}
 		}
 	});
@@ -193,17 +180,10 @@
 		]
 	});
 
-	// Animation 
-	AOS.init({
-		once: true,
-		duration: 2000,
-	});
-
 	// Faq section 
 	const faqItems = document.querySelectorAll('.faq-item');
 
 	faqItems.forEach(item => {
-	  const question = item.querySelector('.faq-question');
 	  const answer = item.nextElementSibling;
 	  const icon = item.querySelector('i');
 	
@@ -227,28 +207,6 @@
 		  answer.style.maxHeight = "0";
 		}
 	  });
-	});
-
-	// Preloader
-	$(window).on('load', function () {
-		$('#preloader').delay(350).fadeOut('slow'); // fade out the preloader background
-		$('body').delay(350).css({ 'overflow': 'visible' }); // show the body content
-	});
-
-	// Go to Top
-	$(function(){
-		
-		// Scroll Event
-		$(window).on('scroll', function(){
-			var scrolled = $(window).scrollTop();
-			if (scrolled > 600) $('.go-top').addClass('active');
-			if (scrolled < 600) $('.go-top').removeClass('active');
-		});  
-
-		// Click Event
-		$('.go-top').on('click', function() {
-			$("html, body").animate({ scrollTop: "0" },  500);
-		});
 	});
 
 }(jQuery));

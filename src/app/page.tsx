@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import GoTop from '@/components/GoTop';
 import Banner from '@/components/Banner';
 import About from '@/components/About';
 import Features from '@/components/Features';
@@ -27,15 +26,6 @@ export default function Home() {
       <Navbar />
 
       <main>
-        {/* Preloader */}
-        <div className="preloader-container" id="preloader" style={{ display: 'none' }}>
-          <div className="preloader-dot"></div>
-          <div className="preloader-dot"></div>
-          <div className="preloader-dot"></div>
-          <div className="preloader-dot"></div>
-          <div className="preloader-dot"></div>
-        </div>
-
         {/* Banner Area */}
         <Banner />
 
@@ -63,7 +53,6 @@ export default function Home() {
       </main>
 
       <Footer />
-      <GoTop />
     </>
   );
 }

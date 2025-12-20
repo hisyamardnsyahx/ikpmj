@@ -2201,12 +2201,14 @@ Features Area CSS
   left: 0;
   background-color: var(--whiteColor);
   border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .features-content .content .item .item-content .icon img, .features-content-2 .content .item .item-content .icon img  {
-  content: '';
-  position: absolute;
-  left: 18px;
-  top: 16px;
+  width: auto;
+  height: auto;
+  max-width: 50%;
 }
 .features-content .content .item .item-content h3, .features-content-2 .content .item .item-content h3{
   font-family: 'Lexend', sans-serif;
@@ -5193,4 +5195,25 @@ Go Top CSS
 .footer-logo-img {
   width: 150px;
   height: auto;
+}
+
+/*================================================
+IKPMJ Custom Overrides - Remove green background from sub-title
+=================================================*/
+.section-title .sub-title,
+.section-title-2 .sub-title,
+.campus-area-2 .section-title-2 .sub-title,
+.events-area-2 .section-title-2 .sub-title {
+  background-color: transparent !important;
+  background: none !important;
+}
+
+.section-title .sub-title p,
+.section-title-2 .sub-title p,
+.campus-area-2 .section-title-2 .sub-title p,
+.events-area-2 .section-title-2 .sub-title p {
+  background-color: transparent !important;
+  background: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
 }

@@ -1,76 +1,147 @@
-"use client";
+'use client';
 
-import React from 'react';
-// If useState is to be used, it should be imported:
-// import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-// import Link from 'next/link'; // Will be used later
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navbar: React.FC = () => {
-  // Placeholder for state and effects for interactivity (e.g., mobile menu toggle, dropdowns)
-  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
-  // Placeholder for event handlers
-  // const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-  // const handleDropdownToggle = (dropdownName: string) => {
-  //   setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
-  // };
+  useEffect(() => {
+    setMounted(true);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    // Check initial scroll position
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+    
+    // Cleanup
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setActiveDropdown(null);
+  };
+
+  const toggleDropdown = (name: string) => {
+    setActiveDropdown(activeDropdown === name ? null : name);
+  };
+
+  // Helper to check active state for links
+  const isActive = (path: string) => pathname === path ? 'active' : '';
 
   return (
     <>
-      {/* Start Navbar Area */}
-      <div className="navbar-area style-2" id="navbar">
+      <div className={`navbar-area style-2 ${mounted && isScrolled ? 'sticky' : ''}`} id="navbar">
         <div className="container-fluid">
           <nav className="navbar navbar-expand-lg">
-            <a className="navbar-brand" >
-              {/* Replace with Link component later */}
-              <Image className="logo-light" src="/img/ikpmj.png" alt="logo" width={150} height={40} style={{ height: "auto" }} />
-<Image className="logo-dark" src="/img/IKPMJ-DARK.png" alt="logo" width={150} height={40} style={{ height: "auto" }} />
-            </a>
+            <Link href="/" className="navbar-brand" onClick={closeMobileMenu}>
+              <Image 
+                className="logo-light" 
+                src="/img/ikpmj.png" 
+                alt="logo" 
+                width={150} 
+                height={40} 
+                style={{ height: "auto" }} 
+              />
+              <Image 
+                className="logo-dark" 
+                src="/img/IKPMJ-DARK.png" 
+                alt="logo" 
+                width={150} 
+                height={40} 
+                style={{ height: "auto" }} 
+              />
+            </Link>
+
+            {/* Mobile Search Icon */}
             <div className="other-option d-lg-none">
               <div className="option-item">
-                <button type="button" className="search-btn" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop">
+                <button type="button" className="search-btn">
                   <i className="bx bx-search"></i>
                 </button>
               </div>
             </div>
-            <a className="navbar-toggler" data-bs-toggle="offcanvas" href="#navbarOffcanvas" role="button" aria-controls="navbarOffcanvas">
-              {/* This will need JS to toggle the offcanvas */}
+
+            <button 
+              className="navbar-toggler" 
+              type="button" 
+              onClick={toggleMobileMenu}
+              aria-label="Toggle navigation"
+            >
               <i className="bx bx-menu"></i>
-            </a>
+            </button>
+
             <div className="collapse navbar-collapse justify-content-between">
               <ul className="navbar-nav ms-auto">
                 <li className="nav-item">
-                  <a href="#" className="nav-link active">
+                  <Link href="/" className={`nav-link ${isActive('/')}`}>
                     Home
-                  </a>
+                  </Link>
                 </li>
-                <li className="nav-item">
-                  <a href="#" className="dropdown-toggle nav-link">
+                
+                <li 
+                  className="nav-item"
+                  onMouseEnter={() => setActiveDropdown('profile')}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <Link 
+                    href="#" 
+                    className={`dropdown-toggle nav-link ${pathname.includes('/struktur') || pathname.includes('/kabinet') || pathname.includes('/alumni') ? 'active' : ''}`}
+                    onClick={(e) => { e.preventDefault(); }}
+                  >
                     Profile
-                  </a>
-                  <ul className="dropdown-menu">
-                    <li className="nav-item"><a className="nav-link" href="#">Struktur</a></li>
-                    <li className="nav-item"><a className="nav-link" href="#">Kabinet</a></li>
+                  </Link>
+                  <ul className={`dropdown-menu ${activeDropdown === 'profile' ? 'show' : ''}`}>
+                    <li className="nav-item">
+                      <Link href="/struktur" className={`nav-link ${isActive('/struktur')}`}>
+                        Struktur
+                      </Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link href="/kabinet" className={`nav-link ${isActive('/kabinet')}`}>
+                        Kabinet
+                      </Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link href="/alumni" className={`nav-link ${isActive('/alumni')}`}>
+                        Alumni
+                      </Link>
+                    </li>
                   </ul>
                 </li>
+
                 <li className="nav-item">
-                  <a href="#" className="nav-link">
+                  <Link href="#" className="nav-link">
                     Berita & Media
-                  </a>
+                  </Link>
                 </li>
               </ul>
+
               <div className="others-option d-flex align-items-center">
                 <div className="option-item">
                   <div className="nav-btn">
-                    <a className="default-btn" href="https://lovely-bavarois-b19658.netlify.app/contact-us">Hubungi Kami</a>
+                    <Link href="https://www.instagram.com/ikpmj_jogja/" className="default-btn">
+                      Hubungi Kami
+                    </Link>
                   </div>
                 </div>
                 <div className="option-item">
                   <div className="nav-search">
-                    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop" className="search-button"><i className="bx bx-search"></i></a>
-                    {/* This will need JS to toggle the search offcanvas */}
+                    <button className="search-button" style={{ border: 'none', background: 'transparent' }}>
+                      <i className="bx bx-search"></i>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -78,47 +149,99 @@ const Navbar: React.FC = () => {
           </nav>
         </div>
       </div>
-      {/* End Navbar Area */}
 
-      {/* Start Responsive Navbar Area */}
-      <div className="responsive-navbar offcanvas offcanvas-end" data-bs-backdrop="static" tabIndex={-1} id="navbarOffcanvas">
+      {/* Mobile Menu Sidebar */}
+      <div 
+        className={`responsive-navbar offcanvas offcanvas-end ${isMobileMenuOpen ? 'show' : ''}`} 
+        tabIndex={-1} 
+        id="navbarOffcanvas"
+        style={{ visibility: isMobileMenuOpen ? 'visible' : 'hidden' }}
+      >
         <div className="offcanvas-header">
-          <a className="logo d-inline-block">
-            {/* Replace with Link component later */}
-            <Image className="logo-light" src="/img/logo.png" alt="logo" width={150} height={40} style={{ height: "auto" }} />
-          </a>
-          <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-          {/* This button will need JS to close the offcanvas */}
+          <Link href="/" className="logo d-inline-block" onClick={closeMobileMenu}>
+            <Image 
+              className="logo-light" 
+              src="/img/logo.png" 
+              alt="logo" 
+              width={150} 
+              height={40} 
+              style={{ height: "auto" }} 
+            />
+          </Link>
+          <button 
+            type="button" 
+            className="btn-close" 
+            onClick={closeMobileMenu}
+            aria-label="Close"
+          ></button>
         </div>
+        
         <div className="offcanvas-body">
           <div className="accordion" id="navbarAccordion">
-            {/* Home Accordion Item */}
             <div className="accordion-item">
-              <a className="accordion-link without-icon active" href="#">
+              <Link 
+                className={`accordion-link without-icon ${isActive('/')}`} 
+                href="/" 
+                onClick={closeMobileMenu}
+              >
                 Home
-              </a>
+              </Link>
             </div>
-            {/* Profile Accordion Item */}
+            
             <div className="accordion-item">
-              <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              <button 
+                className={`accordion-button ${activeDropdown === 'profile' ? '' : 'collapsed'}`} 
+                type="button" 
+                onClick={() => toggleDropdown('profile')}
+              >
                 Profile
               </button>
-              <div id="collapseTwo" className="accordion-collapse collapse" data-bs-parent="#navbarAccordion">
+              <div className={`accordion-collapse collapse ${activeDropdown === 'profile' ? 'show' : ''}`}>
                 <div className="accordion-body">
-                  <div className="accordion" id="navbarAccordion8">
-                    <div className="accordion-item"><a className="accordion-link" href="#">Struktur</a></div>
-                    <div className="accordion-item"><a className="accordion-link" href="#">Kabinet</a></div>
+                  <div className="accordion">
+                    <div className="accordion-item">
+                      <Link 
+                        className={`accordion-link ${isActive('/struktur')}`} 
+                        href="/struktur" 
+                        onClick={closeMobileMenu}
+                      >
+                        Struktur
+                      </Link>
+                    </div>
+                    <div className="accordion-item">
+                      <Link 
+                        className={`accordion-link ${isActive('/kabinet')}`} 
+                        href="/kabinet" 
+                        onClick={closeMobileMenu}
+                      >
+                        Kabinet
+                      </Link>
+                    </div>
+                    <div className="accordion-item">
+                      <Link 
+                        className={`accordion-link ${isActive('/alumni')}`} 
+                        href="/alumni" 
+                        onClick={closeMobileMenu}
+                      >
+                        Alumni
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-            {/* Berita & Media Accordion Item */}
+
             <div className="accordion-item">
-              <a className="accordion-link without-icon" href="#">
+              <Link 
+                className="accordion-link without-icon" 
+                href="#" 
+                onClick={closeMobileMenu}
+              >
                 Berita & Media
-              </a>
+              </Link>
             </div>
           </div>
+
           <div className="offcanvas-contact-info">
             <h4>Contact Info</h4>
             <ul className="contact-info list-style">
@@ -137,14 +260,21 @@ const Navbar: React.FC = () => {
               <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="bx bxl-linkedin"></i></a></li>
             </ul>
           </div>
+          
           <div className="offcanvas-other-options">
             <div className="option-item">
-              <a className="default-btn" href="https://lovely-bavarois-b19658.netlify.app/contact-us">Contact Us</a>
+              <Link href="https://lovely-bavarois-b19658.netlify.app/contact-us" className="default-btn">
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
       </div>
-      {/* End Responsive Navbar Area */}
+
+      {/* Backdrop */}
+      {isMobileMenuOpen && (
+        <div className="offcanvas-backdrop fade show" onClick={closeMobileMenu}></div>
+      )}
     </>
   );
 };

@@ -1,0 +1,514 @@
+/*================================================
+Page Banner Area CSS
+=================================================*/
+.page-banner-area {
+  position: relative;
+  padding: 150px 0 100px;
+  background: linear-gradient(135deg, var(--blackColor) 0%, #003366 100%);
+  overflow: hidden;
+}
+
+.page-banner-area.bg-2 {
+  background: linear-gradient(135deg, #002147 0%, #004080 50%, #002147 100%);
+}
+
+.page-banner-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.page-banner-content h1 {
+  font-size: 48px;
+  color: var(--whiteColor);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.page-banner-content ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-banner-content ul li {
+  color: var(--whiteColor);
+  font-size: 16px;
+  position: relative;
+}
+
+.page-banner-content ul li:not(:last-child)::after {
+  content: '/';
+  margin-left: 10px;
+  color: var(--mainColor);
+}
+
+.page-banner-content ul li a {
+  color: var(--whiteColor);
+  transition: var(--transition);
+}
+
+.page-banner-content ul li a:hover {
+  color: var(--mainColor);
+}
+
+.page-banner-shape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.page-banner-shape img {
+  width: 100%;
+}
+
+/*================================================
+Team/Pengurus Area CSS
+=================================================*/
+.team-area {
+  position: relative;
+  background-color: var(--whiteColor);
+}
+
+.team-card {
+  background: var(--whiteColor);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 33, 71, 0.1);
+  margin-bottom: 30px;
+  transition: var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 33, 71, 0.15);
+}
+
+.team-card.featured {
+  border: 3px solid var(--mainColor);
+}
+
+.team-card.featured .team-content {
+  background: linear-gradient(135deg, var(--mainColor) 0%, #25a76a 100%);
+}
+
+.team-card.featured .team-content h3,
+.team-card.featured .team-content span {
+  color: var(--whiteColor);
+}
+
+.team-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.team-card:hover .team-img img {
+  transform: scale(1.1);
+}
+
+.team-social {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 33, 71, 0.9));
+  padding: 60px 20px 20px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.team-card:hover .team-social {
+  opacity: 1;
+}
+
+.team-social ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.team-social ul li a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--whiteColor);
+  color: var(--blackColor);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.team-social ul li a:hover {
+  background: var(--mainColor);
+  color: var(--whiteColor);
+}
+
+.team-content {
+  padding: 20px;
+  text-align: center;
+  background: var(--secounderyColor);
+}
+
+.team-content h3 {
+  font-size: 20px;
+  color: var(--blackColor);
+  margin-bottom: 5px;
+}
+
+.team-content span {
+  color: var(--mainColor);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/*================================================
+Divisi Area CSS
+=================================================*/
+.divisi-area {
+  background: #f9f9f9;
+}
+
+.divisi-card {
+  background: var(--whiteColor);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 30px rgba(0, 33, 71, 0.08);
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.divisi-card:hover {
+  border-color: var(--mainColor);
+  transform: translateY(-5px);
+}
+
+.divisi-card.active {
+  border-color: var(--mainColor);
+}
+
+.divisi-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--mainColor) 0%, #25a76a 100%);
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.divisi-icon i {
+  font-size: 30px;
+  color: var(--whiteColor);
+}
+
+.divisi-card h3 {
+  font-size: 18px;
+  color: var(--blackColor);
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.divisi-card p {
+  color: var(--paragraphColor);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.divisi-toggle-btn {
+  background: transparent;
+  border: 2px solid var(--mainColor);
+  color: var(--mainColor);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divisi-toggle-btn:hover {
+  background: var(--mainColor);
+  color: var(--whiteColor);
+}
+
+.divisi-toggle-btn i {
+  font-size: 18px;
+}
+
+.divisi-anggota {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0;
+}
+
+.divisi-anggota.show {
+  max-height: 500px;
+  padding-top: 25px;
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.anggota-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.anggota-item:last-child {
+  border-bottom: none;
+}
+
+.anggota-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.anggota-info h5 {
+  font-size: 15px;
+  color: var(--blackColor);
+  margin-bottom: 3px;
+}
+
+.anggota-info span {
+  font-size: 13px;
+  color: var(--mainColor);
+}
+
+/*================================================
+Bagan Organisasi CSS
+=================================================*/
+.bagan-section {
+  background: var(--whiteColor);
+  border-radius: 20px;
+  padding: 50px 30px;
+  box-shadow: 0 10px 50px rgba(0, 33, 71, 0.1);
+}
+
+.bagan-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.bagan-level {
+  width: 100%;
+}
+
+.bagan-top {
+  display: flex;
+  justify-content: center;
+}
+
+.bagan-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.bagan-item {
+  text-align: center;
+}
+
+.bagan-box {
+  background: linear-gradient(135deg, var(--blackColor) 0%, #003366 100%);
+  color: var(--whiteColor);
+  padding: 20px 30px;
+  border-radius: 12px;
+  min-width: 180px;
+  box-shadow: 0 8px 30px rgba(0, 33, 71, 0.2);
+  transition: var(--transition);
+}
+
+.bagan-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 33, 71, 0.25);
+}
+
+.bagan-item.ketua .bagan-box {
+  background: linear-gradient(135deg, var(--mainColor) 0%, #1fa366 100%);
+  padding: 25px 40px;
+}
+
+.bagan-item.wakil .bagan-box {
+  background: linear-gradient(135deg, #004080 0%, #0066cc 100%);
+}
+
+.bagan-item.sekben .bagan-box {
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+}
+
+.bagan-item.divisi .bagan-box {
+  padding: 15px 20px;
+  min-width: auto;
+  background: var(--secounderyColor);
+  color: var(--blackColor);
+}
+
+.bagan-item.divisi .bagan-box i {
+  font-size: 24px;
+  color: var(--mainColor);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.bagan-box.small {
+  padding: 15px;
+}
+
+.bagan-box.small .bagan-title {
+  font-size: 11px;
+  display: block;
+  line-height: 1.3;
+}
+
+.bagan-title {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  opacity: 0.9;
+}
+
+.bagan-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bagan-connector {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--mainColor), var(--blackColor));
+  margin: 5px 0;
+}
+
+.bagan-connector.vertical {
+  width: 3px;
+  height: 30px;
+}
+
+.bagan-divisi .bagan-row {
+  gap: 15px;
+}
+
+/*================================================
+Section Title Update
+=================================================*/
+.section-title .sub-title {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--mainColor) 0%, #25a76a 100%);
+  color: var(--whiteColor);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+/*================================================
+Responsive CSS for Struktur
+=================================================*/
+@media (max-width: 991px) {
+  .page-banner-content h1 {
+    font-size: 36px;
+  }
+  
+  .team-img img {
+    height: 220px;
+  }
+  
+  .bagan-row {
+    gap: 15px;
+  }
+  
+  .bagan-box {
+    padding: 15px 20px;
+    min-width: 150px;
+  }
+  
+  .bagan-divisi .bagan-row {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-banner-area {
+    padding: 120px 0 80px;
+  }
+  
+  .page-banner-content h1 {
+    font-size: 28px;
+  }
+  
+  .team-img img {
+    height: 250px;
+  }
+  
+  .bagan-section {
+    padding: 30px 15px;
+    overflow-x: auto;
+  }
+  
+  .bagan-container {
+    min-width: 600px;
+  }
+  
+  .bagan-box {
+    padding: 12px 15px;
+    min-width: 120px;
+  }
+  
+  .bagan-name {
+    font-size: 14px;
+  }
+  
+  .bagan-title {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 575px) {
+  .divisi-card {
+    padding: 20px;
+  }
+  
+  .divisi-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .divisi-icon i {
+    font-size: 24px;
+  }
+}

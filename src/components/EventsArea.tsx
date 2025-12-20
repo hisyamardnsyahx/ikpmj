@@ -4,7 +4,7 @@ const EventsArea = () => {
   return (
     <div className="events-area-2 pt-100">
       <div className="container">
-        <div className="section-title section-title-2 aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+        <div className="section-title section-title-2" data-aos="fade-up" data-aos-delay="100">
           <div className="sub-title">
             <p>Berita and Events</p>
           </div>
@@ -12,7 +12,7 @@ const EventsArea = () => {
         </div>
 
         {/* Top Event */}
-        <div className="event lg aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+        <div className="event lg" data-aos="fade-up" data-aos-delay="100">
           <div className="content">
             <div className="image">
               <img src="/img/events-image-1.png" alt="image" />
@@ -41,10 +41,10 @@ const EventsArea = () => {
         <div className="row">
           <div className="col-lg-8">
             <div className="recent-post">
-              <h4 data-aos="fade-zoom-in" data-aos-delay="100" className="aos-init aos-animate">
+              <h4 data-aos="fade-zoom-in" data-aos-delay="100">
                 Recent News
               </h4>
-              <div className="event aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+              <div className="event" data-aos="fade-up" data-aos-delay="100">
                 <div className="content">
                   <div className="image">
                     <img src="/img/events-image-2.png" alt="image" />
@@ -67,7 +67,7 @@ Mahasiswa IKPMJ Sabet Juara Lomba Inovasi Teknologi Nasional
                   </div>
                 </div>
               </div>
-              <div className="event aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+              <div className="event" data-aos="fade-up" data-aos-delay="200">
                 <div className="content">
                   <div className="image">
                     <img src="/img/events-image-3.png" alt="image" />
@@ -96,11 +96,11 @@ Kolaborasi IKPMJ dengan LSM untuk Edukasi Anak Daerah
           </div>
           <div className="col-lg-4">
             <div className="upcoming-event">
-              <h4 data-aos="fade-zoom-in" data-aos-delay="100" className="aos-init aos-animate">
+              <h4 data-aos="fade-zoom-in" data-aos-delay="100">
                 Upcoming Events
               </h4>
 
-              <div className="event-dates aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+              <div className="event-dates" data-aos="fade-up" data-aos-delay="100">
                 <div className="date">
                   <ul>
                     <li className="mnt">Oct</li>
@@ -127,7 +127,7 @@ Kolaborasi IKPMJ dengan LSM untuk Edukasi Anak Daerah
                 </div>
               </div>
               
-              <div className="event-dates aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+              <div className="event-dates" data-aos="fade-up" data-aos-delay="200">
                 <div className="date">
                   <ul>
                     <li className="mnt">Oct</li>
@@ -150,7 +150,7 @@ Kolaborasi IKPMJ dengan LSM untuk Edukasi Anak Daerah
                 </div>
               </div>
               
-              <div className="event-dates aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
+              <div className="event-dates" data-aos="fade-up" data-aos-delay="300">
                 <div className="date">
                   <ul>
                     <li className="mnt">Oct</li>
@@ -177,7 +177,7 @@ Kolaborasi IKPMJ dengan LSM untuk Edukasi Anak Daerah
                 </div>
               </div>
               
-              <div className="event-dates aos-init aos-animate" data-aos="fade-zoom-in" data-aos-delay="100">
+              <div className="event-dates" data-aos="fade-zoom-in" data-aos-delay="100">
                 <a className="btn" href="#news-and-blog">
                   View More Events <i className="bx bx-right-arrow-alt"></i>
                 </a>
@@ -190,4 +190,4 @@ Kolaborasi IKPMJ dengan LSM untuk Edukasi Anak Daerah
   );
 };
 
-export default EventsArea; 
+export default EventsArea;
