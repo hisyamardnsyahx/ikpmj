@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { Plus, Trash2, GripVertical, X, Save, Loader2, ArrowUp, ArrowDown } from 'lucide-react';
 import type { GalleryPhoto } from '@/lib/supabase/types';
+import ImageUpload from '@/components/admin/ImageUpload';
 
 interface PhotosGridProps {
   albumId: string;
@@ -118,19 +119,16 @@ export default function PhotosGrid({ albumId, initialPhotos }: PhotosGridProps) 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Image URL *
+                Photo Image *
               </label>
-              <input
-                type="url"
+              <ImageUpload
                 value={newPhoto.url}
-                onChange={(e) => setNewPhoto({ ...newPhoto, url: e.target.value })}
-                required
-                placeholder="https://example.com/photo.jpg"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                onChange={(url) => setNewPhoto({ ...newPhoto, url: url || '' })}
+                folder="gallery/photos"
+                bucket="images"
+                maxSize={5 * 1024 * 1024}
+                accept="image/*"
               />
-              <p className="text-sm text-gray-500 mt-2">
-                Note: Image upload will be available in a future update. For now, use an external URL.
-              </p>
             </div>
 
             <div>
@@ -145,19 +143,6 @@ export default function PhotosGrid({ albumId, initialPhotos }: PhotosGridProps) 
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
               />
             </div>
-
-            {newPhoto.url && (
-              <div>
-                <img
-                  src={newPhoto.url}
-                  alt="Preview"
-                  className="w-full max-w-md h-48 object-cover rounded-xl border border-gray-200"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </div>
-            )}
           </div>
 
           <div className="flex items-center justify-end gap-4 mt-6 pt-6 border-t border-gray-100">

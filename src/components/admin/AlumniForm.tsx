@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Save, X, Loader2 } from 'lucide-react';
 import type { Alumni } from '@/lib/supabase/types';
+import ImageUpload from './ImageUpload';
 
 interface AlumniFormProps {
   initialData?: Alumni;
@@ -28,6 +29,7 @@ export default function AlumniForm({ initialData, mode }: AlumniFormProps) {
     email: initialData?.email || '',
     linkedin: initialData?.linkedin || '',
     instagram: initialData?.instagram || '',
+    foto_url: initialData?.foto_url || '',
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -208,6 +210,20 @@ export default function AlumniForm({ initialData, mode }: AlumniFormProps) {
             onChange={handleChange}
             placeholder="@username"
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+          />
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Foto Profil
+          </label>
+          <ImageUpload
+            value={formData.foto_url}
+            onChange={(url) => setFormData(prev => ({ ...prev, foto_url: url || '' }))}
+            folder="alumni"
+            bucket="images"
+            maxSize={5 * 1024 * 1024}
+            accept="image/*"
           />
         </div>
       </div>

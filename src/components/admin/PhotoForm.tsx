@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Save, X, Loader2 } from 'lucide-react';
 import type { GalleryPhoto } from '@/lib/supabase/types';
+import ImageUpload from './ImageUpload';
 
 interface PhotoFormProps {
   albumId: string;
@@ -85,32 +86,16 @@ export default function PhotoForm({ albumId, initialData, mode, onSuccess }: Pho
       <div className="space-y-6">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Image URL *
+            Photo Image
           </label>
-          <input
-            type="url"
-            name="url"
+          <ImageUpload
             value={formData.url}
-            onChange={handleChange}
-            required
-            placeholder="https://example.com/photo.jpg"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+            onChange={(url) => setFormData(prev => ({ ...prev, url: url || '' }))}
+            folder="gallery/photos"
+            bucket="images"
+            maxSize={5 * 1024 * 1024}
+            accept="image/*"
           />
-          <p className="text-sm text-gray-500 mt-2">
-            Note: Image upload will be available in a future update. For now, use an external URL.
-          </p>
-          {formData.url && (
-            <div className="mt-4">
-              <img
-                src={formData.url}
-                alt="Preview"
-                className="w-full max-w-md h-64 object-cover rounded-xl border border-gray-200"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </div>
-          )}
         </div>
 
         <div>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Save, X, Loader2 } from 'lucide-react';
 import type { Pengurus } from '@/lib/supabase/types';
+import ImageUpload from './ImageUpload';
 
 interface PengurusFormProps {
   kabinetId: string;
@@ -137,17 +138,17 @@ export default function PengurusForm({ kabinetId, initialData, mode }: PengurusF
           />
         </div>
 
-        <div>
+        <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Foto URL
+            Foto Profil
           </label>
-          <input
-            type="url"
-            name="foto_url"
+          <ImageUpload
             value={formData.foto_url}
-            onChange={handleChange}
-            placeholder="https://example.com/photo.jpg"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+            onChange={(url) => setFormData(prev => ({ ...prev, foto_url: url || '' }))}
+            folder="pengurus"
+            bucket="images"
+            maxSize={5 * 1024 * 1024}
+            accept="image/*"
           />
         </div>
 

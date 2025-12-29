@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Save, X, Loader2 } from 'lucide-react';
 import type { GalleryAlbum } from '@/lib/supabase/types';
+import ImageUpload from './ImageUpload';
 
 interface AlbumFormProps {
   initialData?: GalleryAlbum;
@@ -137,31 +138,16 @@ export default function AlbumForm({ initialData, mode }: AlbumFormProps) {
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Cover Image URL
+            Cover Image
           </label>
-          <input
-            type="url"
-            name="cover_url"
+          <ImageUpload
             value={formData.cover_url}
-            onChange={handleChange}
-            placeholder="https://example.com/image.jpg"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+            onChange={(url) => setFormData(prev => ({ ...prev, cover_url: url || '' }))}
+            folder="gallery/covers"
+            bucket="images"
+            maxSize={5 * 1024 * 1024}
+            accept="image/*"
           />
-          <p className="text-sm text-gray-500 mt-2">
-            Note: Image upload will be available in a future update. For now, use an external URL.
-          </p>
-          {formData.cover_url && (
-            <div className="mt-4">
-              <img
-                src={formData.cover_url}
-                alt="Preview"
-                className="w-full max-w-md h-48 object-cover rounded-xl border border-gray-200"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </div>
-          )}
         </div>
       </div>
 
