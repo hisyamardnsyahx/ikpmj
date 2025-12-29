@@ -1,42 +1,55 @@
-import { Metadata } from 'next';
+import React from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import GoTop from '@/components/GoTop';
-import KabinetHero from '@/components/kabinet/KabinetHero';
-import KabinetInfo from '@/components/kabinet/KabinetInfo';
-import KabinetVisiMisi from '@/components/kabinet/KabinetVisiMisi';
-import KabinetProgram from '@/components/kabinet/KabinetProgram';
+import { createClient } from '@/lib/supabase/server';
+import KabinetClient from './KabinetClient';
 
-export const metadata: Metadata = {
-  title: 'Kabinet Rindang Asa - IKPMJ 2024/2025',
-  description: 'Kabinet Rindang Asa IKPMJ Periode 2024-2025 dengan filosofi Harapan yang Teduh.',
-};
+export default async function KabinetPage() {
+  const supabase = await createClient();
 
-export default function KabinetPage() {
+  // Fetch active kabinet
+  const { data: kabinetData } = await supabase
+    .from('kabinet')
+    .select('*')
+    .eq('is_active', true)
+    .single();
+
+  if (!kabinetData) {
+    return (
+      <div className="min-h-screen bg-[#F3F4F6]">
+        <Navbar />
+        <main className="container mx-auto px-4 py-40 text-center">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Kabinet Tidak Ditemukan</h1>
+          <p className="text-gray-500">Tidak ada kabinet aktif saat ini.</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Fetch programs for active kabinet
+  const { data: programs } = await supabase
+    .from('programs')
+    .select('*')
+    .eq('kabinet_id', kabinetData.id)
+    .order('order', { ascending: true });
+
+  // Fetch pengurus for active kabinet
+  const { data: pengurus } = await supabase
+    .from('pengurus')
+    .select('*')
+    .eq('kabinet_id', kabinetData.id)
+    .order('order', { ascending: true });
+
   return (
-    <>
-      {/* Navbar */}
+    <div className="min-h-screen bg-[#F3F4F6]">
       <Navbar />
-
-      <main>
-        {/* Hero Section */}
-        <KabinetHero />
-
-        {/* Kabinet Info */}
-        <KabinetInfo />
-
-        {/* Visi Misi Kabinet */}
-        <KabinetVisiMisi />
-
-        {/* Program Kerja */}
-        <KabinetProgram />
-      </main>
-
-      {/* Footer */}
+      <KabinetClient
+        initialKabinet={kabinetData}
+        initialPrograms={programs || []}
+        initialPengurus={pengurus || []}
+      />
       <Footer />
-
-      {/* Go Top Button */}
-      <GoTop />
-    </>
+    </div>
   );
 }
