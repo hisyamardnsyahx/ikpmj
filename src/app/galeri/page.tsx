@@ -1,75 +1,106 @@
-import { Metadata } from 'next';
-import Image from 'next/image';
+import React from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import GoTop from '@/components/GoTop';
+import { Home, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import Link from 'next/link';
+import { createClient } from '@/lib/supabase/server';
+import GaleriClient from './GaleriClient';
+import type { GalleryAlbum } from '@/lib/supabase/types';
 
-export const metadata: Metadata = {
-  title: 'Galeri - IKPMJ',
-  description: 'Galeri Dokumentasi Kegiatan IKPMJ',
-};
+export interface AlbumWithCount extends GalleryAlbum {
+  photo_count: number;
+}
 
-// Placeholder images array
-const galleryItems = [
-  { id: 1, category: 'Kegiatan', src: '/img/events-image-1.png', title: 'Kegiatan Rutin' },
-  { id: 2, category: 'Budaya', src: '/img/activities-image-1.png', title: 'Pentas Seni' },
-  { id: 3, category: 'Olahraga', src: '/img/campus-image-1.png', title: 'Futsal Bersama' },
-  { id: 4, category: 'Sosial', src: '/img/news-image-1.png', title: 'Bakti Sosial' },
-  { id: 5, category: 'Kegiatan', src: '/img/events-image-2.png', title: 'Makrab' },
-  { id: 6, category: 'Budaya', src: '/img/activities-image-2.png', title: 'Latihan Tari' },
-  { id: 7, category: 'Olahraga', src: '/img/campus-image-2.png', title: 'Badminton' },
-  { id: 8, category: 'Sosial', src: '/img/news-image-2.png', title: 'Berbagi Takjil' },
-];
+export default async function GalleryPage() {
+  const supabase = await createClient();
 
-export default function GalleryPage() {
+  // Fetch albums with photo count using a join
+  const { data: albums } = await supabase
+    .from('gallery_albums')
+    .select(`
+      *,
+      gallery_photos(count)
+    `)
+    .order('event_date', { ascending: false });
+
+  // Transform the data to include photo_count
+  const albumsWithCount: AlbumWithCount[] = (albums || []).map((album: any) => ({
+    id: album.id,
+    title: album.title,
+    description: album.description,
+    cover_url: album.cover_url,
+    event_date: album.event_date,
+    category: album.category,
+    created_at: album.created_at,
+    photo_count: album.gallery_photos?.[0]?.count || 0,
+  }));
+
   return (
-    <>
+    <div className="flex flex-col min-h-screen bg-[#F3F4F6]">
       <Navbar />
-      <main>
-        <div className="page-banner-area bg-2">
-          <div className="container">
-            <div className="page-banner-content">
-              <h1>Galeri Kegiatan</h1>
-              <ul>
-                <li><a href="/">Beranda</a></li>
-                <li>Galeri</li>
-              </ul>
-            </div>
-          </div>
-        </div>
 
-        <div className="ptb-100">
-          <div className="container">
-             <div className="section-title">
-              <h2>Momen Kebersamaan</h2>
-              <p>Dokumentasi berbagai kegiatan yang telah dilaksanakan oleh IKPMJ.</p>
-            </div>
-            
-            <div className="row justify-content-center">
-              {galleryItems.map((item) => (
-                <div key={item.id} className="col-lg-4 col-md-6 mb-4">
-                  <div className="single-gallery-item h-100">
-                    <div className="gallery-image" style={{ position: 'relative', height: '300px', width: '100%', overflow: 'hidden', borderRadius: '5px' }}>
-                       <Image 
-                        src={item.src} 
-                        alt={item.title} 
-                        fill
-                        style={{ objectFit: 'cover' }}
-                      />
-                    </div>
-                    <div className="gallery-content mt-3 text-center">
-                      <h3>{item.title}</h3>
-                      <span className="badge bg-secondary">{item.category}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
+      <main className="flex-grow">
+        {/* Modern Hero Section */}
+        <section className="relative overflow-hidden pt-40 pb-20 bg-[#FAFAFA]">
+          {/* Background Grid Lines */}
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 flex justify-between px-4 md:px-8 lg:px-16">
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
             </div>
           </div>
-        </div>
+
+          <div className="container mx-auto px-4 relative z-10 text-center">
+            <div>
+              {/* Breadcrumb */}
+              <nav className="flex justify-center items-center text-gray-500 text-sm font-medium mb-8">
+                <Link href="/" className="hover:text-blue-600 transition-colors flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm">
+                  <Home size={16} />
+                  Beranda
+                  <ChevronRight size={16} className="text-gray-300" />
+                  <span className="text-gray-900">Galeri</span>
+                </Link>
+              </nav>
+
+              <span className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-4 py-1.5 mb-6">
+                <span className="text-sm font-semibold text-black">Dokumentasi & Arsip</span>
+              </span>
+
+              <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+                <span className="text-gray-900">Galeri</span>{' '}
+                <span className="text-gray-400">Kegiatan</span>
+              </h1>
+
+              <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Menyimpan kenangan dan momen berharga kebersamaan keluarga besar IKPMJ dalam setiap langkah perjalanan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Gallery Section */}
+        <section className="py-16 md:py-24 px-4 relative bg-[#F3F4F6]">
+          {/* Background Grid Lines */}
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 flex justify-between px-4 md:px-8 lg:px-16">
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+              <div className="w-px h-full border-l border-dashed border-gray-300/60"></div>
+            </div>
+          </div>
+
+          <div className="container mx-auto max-w-7xl relative z-10">
+            <GaleriClient initialData={albumsWithCount} />
+          </div>
+        </section>
       </main>
+
       <Footer />
-      <GoTop />
-    </>
+    </div>
   );
 }
