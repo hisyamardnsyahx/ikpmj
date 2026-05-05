@@ -1,216 +1,145 @@
 'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React from 'react';
+import { motion } from 'framer-motion';
+import {
+  BookOpen,
+  Heart,
+  Palette,
+  Trophy,
+  Globe,
+  FileText,
+  Camera,
+  ArrowRight
+} from 'lucide-react';
 
-interface AnggotaDivisi {
-  nama: string;
-  jabatan: string;
-  foto: string;
-}
-
-interface DivisiData {
-  id: string;
-  nama: string;
-  deskripsi: string;
-  icon: string;
-  anggota: AnggotaDivisi[];
-}
-
-const divisiList: DivisiData[] = [
+const divisions = [
   {
-    id: 'divisi-1',
-    nama: 'PSDM',
-    deskripsi: 'Pengembangan Sumber Daya Mahasiswa. Bertanggung jawab atas kaderisasi, pengembangan potensi anggota, dan internal bonding.',
-    icon: 'bx bxs-user-detail',
-    anggota: [
-      { nama: 'Anggota PSDM 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota PSDM 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'pendidikan',
+    name: 'Divisi Pendidikan',
+    description: 'Fokus pada pengembangan akademik, literasi, dan intelektual anggota serta masyarakat umum.',
+    icon: BookOpen,
+    color: 'text-blue-600',
+    bg: 'bg-blue-50',
+    border: 'group-hover:border-blue-300'
   },
   {
-    id: 'divisi-2',
-    nama: 'Olahraga & Rekreasi',
-    deskripsi: 'Menyediakan wadah penyaluran minat bakat di bidang olahraga dan rekreasi untuk menjaga kesehatan fisik dan mental anggota.',
-    icon: 'bx bxs-basketball',
-    anggota: [
-      { nama: 'Anggota OR 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota OR 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'sosial',
+    name: 'Divisi Sosial',
+    description: 'Mengelola kegiatan sosial kemasyarakatan dan kepedulian terhadap sesama.',
+    icon: Heart,
+    color: 'text-rose-600',
+    bg: 'bg-rose-50',
+    border: 'group-hover:border-rose-300'
   },
   {
-    id: 'divisi-3',
-    nama: 'Kesenian',
-    deskripsi: 'Wadah pelestarian dan pengembangan seni budaya Jember (tari, musik patrol) serta seni modern.',
-    icon: 'bx bxs-palette',
-    anggota: [
-      { nama: 'Anggota Seni 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota Seni 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'minat-bakat',
+    name: 'Divisi Minat & Bakat',
+    description: 'Mewadahi dan mengembangkan potensi non-akademik anggota dalam bidang seni dan kreativitas.',
+    icon: Palette,
+    color: 'text-purple-600',
+    bg: 'bg-purple-50',
+    border: 'group-hover:border-purple-300'
   },
   {
-    id: 'divisi-4',
-    nama: 'Pengabdian Masyarakat (Pemas)',
-    deskripsi: 'Implementasi nilai pengabdian kepada masyarakat melalui kegiatan sosial, berbagi, dan kepedulian lingkungan.',
-    icon: 'bx bxs-donate-heart',
-    anggota: [
-      { nama: 'Anggota Pemas 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota Pemas 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'olahraga',
+    name: 'Divisi Olahraga',
+    description: 'Memfasilitasi kegiatan olahraga untuk menjaga kesehatan dan sportivitas anggota.',
+    icon: Trophy,
+    color: 'text-amber-600',
+    bg: 'bg-amber-50',
+    border: 'group-hover:border-amber-300'
   },
   {
-    id: 'divisi-5',
-    nama: 'Media dan Informasi (Medinfo)',
-    deskripsi: 'Mengelola branding, publikasi, dokumentasi kegiatan, dan pengelolaan aset digital organisasi.',
-    icon: 'bx bxs-camera',
-    anggota: [
-      { nama: 'Anggota Medinfo 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota Medinfo 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'hubungan-luar',
+    name: 'Divisi Hubungan Luar',
+    description: 'Membangun jejaring dan kerjasama dengan organisasi eksternal serta alumni.',
+    icon: Globe,
+    color: 'text-emerald-600',
+    bg: 'bg-emerald-50',
+    border: 'group-hover:border-emerald-300'
   },
   {
-    id: 'divisi-6',
-    nama: 'Hubungan Masyarakat (Humas)',
-    deskripsi: 'Menjalin relasi dengan alumni, organisasi lain, pemerintah daerah, dan institusi pendidikan.',
-    icon: 'bx bxs-megaphone',
-    anggota: [
-      { nama: 'Anggota Humas 1', jabatan: 'Koordinator', foto: '/img/placeholder-person.svg' },
-      { nama: 'Anggota Humas 2', jabatan: 'Staff', foto: '/img/placeholder-person.svg' }
-    ]
+    id: 'kesekretariatan',
+    name: 'Divisi Kesekretariatan',
+    description: 'Mengelola administrasi, surat-menyurat, dan inventaris organisasi.',
+    icon: FileText,
+    color: 'text-orange-600',
+    bg: 'bg-orange-50',
+    border: 'group-hover:border-orange-300'
+  },
+  {
+    id: 'media-kreatif',
+    name: 'Divisi Media & Kreatif',
+    description: 'Bertanggung jawab atas branding, publikasi, dan dokumentasi kegiatan organisasi.',
+    icon: Camera,
+    color: 'text-pink-600',
+    bg: 'bg-pink-50',
+    border: 'group-hover:border-pink-300'
   }
 ];
 
 const StrukturDivisi = () => {
-  const [activeDivisi, setActiveDivisi] = useState<string | null>(null);
-
-  const toggleDivisi = (id: string) => {
-    setActiveDivisi(activeDivisi === id ? null : id);
-  };
-
   return (
-    <div className="divisi-area pt-100 pb-70 bg-f9f9f9">
-      <div className="container">
-        {/* Section Title */}
-        <div className="section-title" data-aos="fade-up" data-aos-delay="100">
-          <span className="sub-title">Struktur Kepengurusan</span>
-          <h2>Divisi & Departemen</h2>
-          <p>
-            IKPMJ memiliki berbagai divisi yang bekerja sama untuk menjalankan program kerja 
-            dan mencapai tujuan organisasi.
+    <section className="py-12 md:py-16 lg:py-24 relative bg-gray-50">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-10 md:mb-16 lg:mb-20 text-center"
+        >
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">
+            Divisi & Departemen
+          </h2>
+          <div className="h-1 w-16 md:w-20 bg-blue-600 mx-auto mt-4 md:mt-6 mb-4 md:mb-6 rounded-full"></div>
+          <p className="max-w-2xl mx-auto text-sm md:text-base lg:text-lg text-gray-500">
+            Bergerak sinergis dalam berbagai bidang untuk mencapai visi misi organisasi
           </p>
-        </div>
+        </motion.div>
 
-        {/* Divisi Cards */}
-        <div className="row">
-          {divisiList.map((divisi, index) => (
-            <div 
-              key={divisi.id} 
-              className="col-lg-4 col-md-6 col-sm-12"
-              data-aos="fade-up"
-              data-aos-delay={(index + 1) * 100}
-            >
-              <div className={`divisi-card ${activeDivisi === divisi.id ? 'active' : ''}`}>
-                <div className="divisi-icon">
-                  <i className={divisi.icon}></i>
-                </div>
-                <h3>{divisi.nama}</h3>
-                <p>{divisi.deskripsi}</p>
-                <button 
-                  className="divisi-toggle-btn"
-                  onClick={() => toggleDivisi(divisi.id)}
-                >
-                  {activeDivisi === divisi.id ? 'Tutup' : 'Lihat Anggota'}
-                  <i className={`bx ${activeDivisi === divisi.id ? 'bx-chevron-up' : 'bx-chevron-down'}`}></i>
-                </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {divisions.map((division, index) => {
+            const Icon = division.icon;
+            return (
+              <motion.div
+                key={division.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
+                className={`group relative overflow-hidden rounded-xl md:rounded-2xl border border-gray-200 bg-white p-5 md:p-6 lg:p-8 hover:bg-gray-50 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-lg will-change-transform ${division.border}`}
+              >
+                {/* Decorative Background */}
+                <div className={`absolute -right-8 md:-right-12 -top-8 md:-top-12 h-28 md:h-40 w-28 md:w-40 rounded-full ${division.bg} blur-3xl transition-opacity duration-500 opacity-0 group-hover:opacity-100`} />
 
-                {/* Anggota List */}
-                <div className={`divisi-anggota ${activeDivisi === divisi.id ? 'show' : ''}`}>
-                  {divisi.anggota.map((anggota, idx) => (
-                    <div key={idx} className="anggota-item">
-                      <Image src={anggota.foto} alt={anggota.nama} width={60} height={60} />
-                      <div className="anggota-info">
-                        <h5>{anggota.nama}</h5>
-                        <span>{anggota.jabatan}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+                <div className="relative z-10">
+                  <div className={`mb-4 md:mb-6 inline-flex h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 items-center justify-center rounded-lg md:rounded-xl lg:rounded-2xl ${division.bg} ${division.color} border border-gray-100`}>
+                    <Icon size={20} strokeWidth={2} className="md:hidden" />
+                    <Icon size={24} strokeWidth={2} className="hidden md:block lg:hidden" />
+                    <Icon size={26} strokeWidth={2} className="hidden lg:block" />
+                  </div>
 
-        {/* Bagan Organisasi */}
-        <div className="bagan-section mt-5" data-aos="fade-up" data-aos-delay="100">
-          <div className="section-title">
-            <h2>Bagan Organisasi</h2>
-          </div>
-          <div className="bagan-container">
-            <div className="bagan-level bagan-top">
-              <div className="bagan-item ketua">
-                <div className="bagan-box">
-                  <span className="bagan-title">Ketua Umum</span>
-                  <span className="bagan-name">Fachreza Abi Syahputra</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bagan-connector vertical"></div>
-            
-            <div className="bagan-level">
-              <div className="bagan-row">
-                <div className="bagan-item wakil">
-                  <div className="bagan-box">
-                    <span className="bagan-title">Wakil Ketua Internal</span>
-                    <span className="bagan-name">Fajar Rizky Hermawan</span>
+                  <h3 className="mb-2 md:mb-3 text-base md:text-lg lg:text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    {division.name}
+                  </h3>
+
+                  <p className="mb-6 md:mb-8 text-gray-500 leading-relaxed text-xs md:text-sm">
+                    {division.description}
+                  </p>
+
+                  <div className="flex items-center text-xs md:text-sm font-semibold text-gray-600 group-hover:text-blue-600 transition-colors cursor-pointer w-fit">
+                    <span>Lihat Program</span>
+                    <ArrowRight className="ml-1.5 md:ml-2 h-3.5 w-3.5 md:h-4 md:w-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
-                <div className="bagan-item wakil">
-                  <div className="bagan-box">
-                    <span className="bagan-title">Wakil Ketua Eksternal</span>
-                    <span className="bagan-name">Raizal Marandi</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bagan-connector vertical"></div>
-
-            <div className="bagan-level">
-              <div className="bagan-row">
-                <div className="bagan-item sekben">
-                  <div className="bagan-box">
-                    <span className="bagan-title">Sekretaris 1 & 2</span>
-                    <span className="bagan-name">Limbu & Imelia</span>
-                  </div>
-                </div>
-                <div className="bagan-item sekben">
-                  <div className="bagan-box">
-                    <span className="bagan-title">Bendahara 1 & 2</span>
-                    <span className="bagan-name">Dela & Jasmine</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bagan-connector vertical"></div>
-
-            <div className="bagan-level bagan-divisi">
-              <div className="bagan-row">
-                {divisiList.map((divisi, index) => (
-                  <div key={index} className="bagan-item divisi">
-                    <div className="bagan-box small">
-                      <i className={divisi.icon}></i>
-                      <span className="bagan-title">{divisi.nama.split('(')[0].trim()}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

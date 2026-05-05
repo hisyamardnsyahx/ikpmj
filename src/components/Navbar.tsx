@@ -1,282 +1,256 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const Navbar: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
+const navLinks = [
+  { name: "Beranda", href: "/" },
+  { name: "Tentang", href: "/sejarah" },
+  { name: "Layanan", href: "/struktur" },
+  { name: "Program", href: "/kabinet" },
+];
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    setMounted(true);
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
-    // Check initial scroll position
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    
-    // Cleanup
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-    setActiveDropdown(null);
-  };
-
-  const toggleDropdown = (name: string) => {
-    setActiveDropdown(activeDropdown === name ? null : name);
-  };
-
-  // Helper to check active state for links
-  const isActive = (path: string) => pathname === path ? 'active' : '';
+  // Prevent scrolling when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+  }, [mobileMenuOpen]);
 
   return (
     <>
-      <div className={`navbar-area style-2 ${mounted && isScrolled ? 'sticky' : ''}`} id="navbar">
-        <div className="container-fluid">
-          <nav className="navbar navbar-expand-lg">
-            <Link href="/" className="navbar-brand" onClick={closeMobileMenu}>
-              <Image 
-                className="logo-light" 
-                src="/img/ikpmj.png" 
-                alt="logo" 
-                width={150} 
-                height={40} 
-                style={{ height: "auto" }} 
-              />
-              <Image 
-                className="logo-dark" 
-                src="/img/IKPMJ-DARK.png" 
-                alt="logo" 
-                width={150} 
-                height={40} 
-                style={{ height: "auto" }} 
-              />
+      <header
+        className={cn(
+          "fixed top-0 inset-x-0 z-50 transition-all duration-500",
+          scrolled
+            ? "bg-white/70 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.08)]"
+            : "bg-white/40 backdrop-blur-xl"
+        )}
+      >
+        {/* Liquid glass gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/60 to-white/80 pointer-events-none" />
+        
+        {/* Subtle shine effect */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/50 to-transparent pointer-events-none" />
+        
+        <div className="container relative">
+          <nav className="flex items-center justify-between h-16 md:h-[72px]">
+            
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <motion.div 
+                className="relative w-9 h-9 md:w-10 md:h-10"
+                whileHover={{ scale: 1.05, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                <Image
+                  src="/img/IKPMJ.png"
+                  alt="IKPMJ Logo"
+                  fill
+                  className="object-contain drop-shadow-sm"
+                />
+              </motion.div>
+              <span className="font-bold text-lg md:text-xl text-gray-900 tracking-tight">
+                IKPMJ
+              </span>
             </Link>
 
-            {/* Mobile Search Icon */}
-            <div className="other-option d-lg-none">
-              <div className="option-item">
-                <button type="button" className="search-btn">
-                  <i className="bx bx-search"></i>
-                </button>
-              </div>
-            </div>
-
-            <button 
-              className="navbar-toggler" 
-              type="button" 
-              onClick={toggleMobileMenu}
-              aria-label="Toggle navigation"
-            >
-              <i className="bx bx-menu"></i>
-            </button>
-
-            <div className="collapse navbar-collapse justify-content-between">
-              <ul className="navbar-nav ms-auto">
-                <li className="nav-item">
-                  <Link href="/" className={`nav-link ${isActive('/')}`}>
-                    Home
-                  </Link>
-                </li>
+            {/* Desktop Navigation - Center */}
+            <div className="hidden md:flex items-center gap-1">
+              {navLinks.map((link, idx) => {
+                const isActive = pathname === link.href;
                 
-                <li 
-                  className="nav-item"
-                  onMouseEnter={() => setActiveDropdown('profile')}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  <Link 
-                    href="#" 
-                    className={`dropdown-toggle nav-link ${pathname.includes('/struktur') || pathname.includes('/kabinet') || pathname.includes('/alumni') ? 'active' : ''}`}
-                    onClick={(e) => { e.preventDefault(); }}
-                  >
-                    Profile
-                  </Link>
-                  <ul className={`dropdown-menu ${activeDropdown === 'profile' ? 'show' : ''}`}>
-                    <li className="nav-item">
-                      <Link href="/struktur" className={`nav-link ${isActive('/struktur')}`}>
-                        Struktur
-                      </Link>
-                    </li>
-                    <li className="nav-item">
-                      <Link href="/kabinet" className={`nav-link ${isActive('/kabinet')}`}>
-                        Kabinet
-                      </Link>
-                    </li>
-                    <li className="nav-item">
-                      <Link href="/alumni" className={`nav-link ${isActive('/alumni')}`}>
-                        Alumni
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-
-                <li className="nav-item">
-                  <Link href="#" className="nav-link">
-                    Berita & Media
-                  </Link>
-                </li>
-              </ul>
-
-              <div className="others-option d-flex align-items-center">
-                <div className="option-item">
-                  <div className="nav-btn">
-                    <Link href="https://www.instagram.com/ikpmj_jogja/" className="default-btn">
-                      Hubungi Kami
+                return (
+                  <React.Fragment key={link.name}>
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "relative px-3 lg:px-4 py-2 text-sm font-medium transition-all duration-300",
+                        isActive
+                          ? "text-gray-900"
+                          : "text-gray-500 hover:text-gray-900"
+                      )}
+                    >
+                      {link.name}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-indicator"
+                          className="absolute inset-x-2 -bottom-0.5 h-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full"
+                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                        />
+                      )}
                     </Link>
-                  </div>
-                </div>
-                <div className="option-item">
-                  <div className="nav-search">
-                    <button className="search-button" style={{ border: 'none', background: 'transparent' }}>
-                      <i className="bx bx-search"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
+                    {idx < navLinks.length - 1 && (
+                      <span className="text-gray-300 text-xs">•</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
+
+            {/* Right Side - Buttons */}
+            <div className="hidden md:flex items-center gap-3">
+              <Link
+                href="/alumni"
+                className="px-5 py-2 text-sm font-medium text-gray-700 bg-white/60 backdrop-blur-sm rounded-full hover:bg-white/80 transition-all duration-300 shadow-sm"
+              >
+                Login
+              </Link>
+              <Link
+                href="/kontak"
+                className="relative px-5 py-2 text-sm font-medium text-white rounded-full overflow-hidden group shadow-lg shadow-blue-500/25"
+              >
+                {/* Button gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-blue-600" />
+                {/* Shine effect on hover */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <span className="relative z-10">Register</span>
+              </Link>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <motion.button
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden p-2.5 rounded-xl bg-white/60 backdrop-blur-sm text-gray-600 hover:bg-white/80 transition-all"
+              aria-label="Open menu"
+              whileTap={{ scale: 0.95 }}
+            >
+              <Menu className="w-5 h-5" />
+            </motion.button>
           </nav>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Menu Sidebar */}
-      <div 
-        className={`responsive-navbar offcanvas offcanvas-end ${isMobileMenuOpen ? 'show' : ''}`} 
-        tabIndex={-1} 
-        id="navbarOffcanvas"
-        style={{ visibility: isMobileMenuOpen ? 'visible' : 'hidden' }}
-      >
-        <div className="offcanvas-header">
-          <Link href="/" className="logo d-inline-block" onClick={closeMobileMenu}>
-            <Image 
-              className="logo-light" 
-              src="/img/logo.png" 
-              alt="logo" 
-              width={150} 
-              height={40} 
-              style={{ height: "auto" }} 
+      {/* Spacer for fixed navbar */}
+      <div className="h-16 md:h-[72px]" />
+
+      {/* Mobile Menu Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[60]"
             />
-          </Link>
-          <button 
-            type="button" 
-            className="btn-close" 
-            onClick={closeMobileMenu}
-            aria-label="Close"
-          ></button>
-        </div>
-        
-        <div className="offcanvas-body">
-          <div className="accordion" id="navbarAccordion">
-            <div className="accordion-item">
-              <Link 
-                className={`accordion-link without-icon ${isActive('/')}`} 
-                href="/" 
-                onClick={closeMobileMenu}
-              >
-                Home
-              </Link>
-            </div>
-            
-            <div className="accordion-item">
-              <button 
-                className={`accordion-button ${activeDropdown === 'profile' ? '' : 'collapsed'}`} 
-                type="button" 
-                onClick={() => toggleDropdown('profile')}
-              >
-                Profile
-              </button>
-              <div className={`accordion-collapse collapse ${activeDropdown === 'profile' ? 'show' : ''}`}>
-                <div className="accordion-body">
-                  <div className="accordion">
-                    <div className="accordion-item">
-                      <Link 
-                        className={`accordion-link ${isActive('/struktur')}`} 
-                        href="/struktur" 
-                        onClick={closeMobileMenu}
-                      >
-                        Struktur
-                      </Link>
+
+            {/* Drawer - Liquid Glass Style */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              className="fixed inset-y-0 right-0 w-full max-w-[320px] z-[70] flex flex-col"
+            >
+              {/* Glass background */}
+              <div className="absolute inset-0 bg-white/80 backdrop-blur-2xl" />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/90 via-white/70 to-white/90" />
+              
+              {/* Content */}
+              <div className="relative flex flex-col h-full">
+                {/* Header */}
+                <div className="flex items-center justify-between p-5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="relative w-9 h-9">
+                      <Image
+                        src="/img/IKPMJ.png"
+                        alt="IKPMJ Logo"
+                        fill
+                        className="object-contain"
+                      />
                     </div>
-                    <div className="accordion-item">
-                      <Link 
-                        className={`accordion-link ${isActive('/kabinet')}`} 
-                        href="/kabinet" 
-                        onClick={closeMobileMenu}
+                    <span className="font-bold text-lg text-gray-900">IKPMJ</span>
+                  </div>
+                  <motion.button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-gray-100/80 text-gray-500 hover:bg-gray-200/80 transition-colors"
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <X className="w-5 h-5" />
+                  </motion.button>
+                </div>
+
+                {/* Navigation Links */}
+                <div className="flex-1 overflow-y-auto p-5">
+                  <div className="flex flex-col space-y-1">
+                    {navLinks.map((link, i) => (
+                      <motion.div
+                        key={link.name}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.1 + i * 0.05 }}
                       >
-                        Kabinet
-                      </Link>
-                    </div>
-                    <div className="accordion-item">
-                      <Link 
-                        className={`accordion-link ${isActive('/alumni')}`} 
-                        href="/alumni" 
-                        onClick={closeMobileMenu}
-                      >
-                        Alumni
-                      </Link>
-                    </div>
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={cn(
+                            "flex items-center justify-between p-4 rounded-2xl transition-all duration-300",
+                            pathname === link.href
+                              ? "bg-blue-500/10 text-blue-600"
+                              : "text-gray-600 hover:bg-gray-100/80"
+                          )}
+                        >
+                          <span className="font-medium">{link.name}</span>
+                          <ArrowRight
+                            className={cn(
+                              "w-4 h-4 transition-all",
+                              pathname === link.href
+                                ? "text-blue-500 opacity-100"
+                                : "text-gray-300"
+                            )}
+                          />
+                        </Link>
+                      </motion.div>
+                    ))}
                   </div>
                 </div>
+
+                {/* Bottom Buttons */}
+                <div className="p-5 space-y-3">
+                  <Link
+                    href="/alumni"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center w-full py-3.5 text-sm font-medium text-gray-700 bg-white/80 rounded-full hover:bg-white transition-colors shadow-sm"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/kontak"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center w-full py-3.5 text-sm font-medium text-white bg-gradient-to-r from-blue-500 to-blue-600 rounded-full hover:shadow-lg hover:shadow-blue-500/25 transition-all"
+                  >
+                    Register
+                  </Link>
+                </div>
               </div>
-            </div>
-
-            <div className="accordion-item">
-              <Link 
-                className="accordion-link without-icon" 
-                href="#" 
-                onClick={closeMobileMenu}
-              >
-                Berita & Media
-              </Link>
-            </div>
-          </div>
-
-          <div className="offcanvas-contact-info">
-            <h4>Contact Info</h4>
-            <ul className="contact-info list-style">
-              <li>
-                <i className="bx bxs-envelope"></i>
-                <a href="mailto:ikpmj@gmail.com">ikpmj@gmail.com</a>
-              </li>
-              <li>
-                <i className="bx bxs-time"></i>
-                <p>Mon - Fri: 9:00 - 18:00</p>
-              </li>
-            </ul>
-            <ul className="social-profile list-style">
-              <li><a href="https://www.fb.com/" target="_blank" rel="noopener noreferrer"><i className="bx bxl-facebook"></i></a></li>
-              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i className="bx bxl-instagram"></i></a></li>
-              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i className="bx bxl-linkedin"></i></a></li>
-            </ul>
-          </div>
-          
-          <div className="offcanvas-other-options">
-            <div className="option-item">
-              <Link href="https://lovely-bavarois-b19658.netlify.app/contact-us" className="default-btn">
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Backdrop */}
-      {isMobileMenuOpen && (
-        <div className="offcanvas-backdrop fade show" onClick={closeMobileMenu}></div>
-      )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
-};
-
-export default Navbar;
+}

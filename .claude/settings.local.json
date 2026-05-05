@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Skill(superpowers:brainstorming)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\ndocs: add Supabase backend integration design\n\nDesign document for full backend integration including:\n- Database schema \\(8 tables for alumni, kabinet, gallery\\)\n- Admin-only authentication with RLS policies\n- Custom admin dashboard structure\n- Real-time updates for public pages\n- Supabase Storage for images\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Skill(superpowers:writing-plans)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\ndocs: add Supabase implementation plan\n\nComprehensive step-by-step implementation plan including:\n- 23 bite-sized tasks with exact file paths and code\n- Supabase client utilities setup\n- Admin dashboard \\(login, alumni CRUD, kabinet, gallery\\)\n- Middleware for route protection\n- Database schema with RLS policies\n- Real-time subscription hooks\n- Public pages integration\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Skill(superpowers:subagent-driven-development)",
+      "Bash(npm install:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
