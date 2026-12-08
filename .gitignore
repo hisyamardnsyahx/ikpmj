@@ -41,3 +41,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 nul
+
+# local AI / editor / debug artifacts
+.claude/
+.uniturn/
+screenshot_*.png

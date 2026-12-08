@@ -99,7 +99,7 @@ const LeaderCard = ({ pengurus, delay }: { pengurus: Pengurus; delay: number }) 
         <div className="relative bg-gray-50 rounded-xl p-4 mb-6 border border-gray-100">
           <Quote className="absolute top-2 left-2 text-blue-200 w-6 h-6 -scale-x-100" />
           <p className="text-center text-sm text-gray-600 italic relative z-10 px-2 pt-1">
-            "{pengurus.quote}"
+            &ldquo;{pengurus.quote}&rdquo;
           </p>
         </div>
       )}

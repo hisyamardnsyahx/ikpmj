@@ -51,7 +51,7 @@ const LeaderCard = ({ name, role, major, origin, quote, delay, imageSrc }: {
       <div className="relative bg-gray-50 rounded-lg md:rounded-xl p-3 md:p-4 mb-4 md:mb-6 border border-gray-100">
         <Quote className="absolute top-2 left-2 text-blue-200 w-5 h-5 md:w-6 md:h-6 -scale-x-100" />
         <p className="text-center text-xs md:text-sm text-gray-500 italic relative z-10 px-2 pt-1">
-          "{quote}"
+          &ldquo;{quote}&rdquo;
         </p>
       </div>
 

@@ -74,7 +74,7 @@ const KabinetVisiMisi = () => {
               <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-blue-100 rounded-full blur-3xl -mr-12 md:-mr-16 -mt-12 md:-mt-16 opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
               <QuoteIcon />
               <p className="text-base md:text-lg lg:text-xl font-light italic relative z-10 opacity-90 leading-relaxed text-gray-600">
-                "Menjadikan IKPMJ sebagai organisasi mahasiswa daerah yang atraktif, inovatif, dan kolaboratif dengan berlandaskan semangat kekeluargaan dan profesionalisme untuk mewujudkan perubahan yang berkelanjutan."
+                &ldquo;Menjadikan IKPMJ sebagai organisasi mahasiswa daerah yang atraktif, inovatif, dan kolaboratif dengan berlandaskan semangat kekeluargaan dan profesionalisme untuk mewujudkan perubahan yang berkelanjutan.&rdquo;
               </p>
             </div>
           </motion.div>
